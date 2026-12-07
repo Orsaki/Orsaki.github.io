@@ -28,6 +28,35 @@
     --shadow:0 10px 30px rgba(11,42,91,.10), 0 2px 6px rgba(10,26,58,.06);
     --radius:22px;
   }
+  [data-theme="dark"]{
+    --bg:#081020;
+    --bg-2:#0f1b33;
+    --card:#111c33;
+    --ink:#edf3ff;
+    --muted:#9db0d1;
+    --line:#233457;
+    --green:#93c5fd;
+    --green-2:#60a5fa;
+    --green-3:#3b82f6;
+    --mint:#192a4c;
+    --mint-2:#15223e;
+    --gold:#fbbf24;
+    --shadow:0 14px 36px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.3);
+  }
+  [data-theme="dark"] body{
+    background:
+      radial-gradient(900px 500px at 8% -5%, #16284d 0%, transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, #11203d 0%, transparent 55%),
+      linear-gradient(180deg,#081020 0%, var(--bg) 100%);
+  }
+  [data-theme="dark"] .proj,
+  [data-theme="dark"] .cert,
+  [data-theme="dark"] .award,
+  [data-theme="dark"] .tab[aria-selected="true"]{background:#16233f}
+  [data-theme="dark"] .badge-top{background:#2d220b;border-color:#78530d;color:#fcd34d}
+  [data-theme="dark"] .btn{background:#2563eb;color:#fff}
+  [data-theme="dark"] .btn:hover{background:#1d4ed8}
+  [data-theme="dark"] .featured{background:linear-gradient(135deg,#15223e,#111c33)}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
@@ -71,6 +100,14 @@
     font-size:.78rem;font-weight:700;color:var(--gold);background:#fff7e6;
     border:1px solid #f3dfae;padding:4px 12px;border-radius:999px;
   }
+  .avail{
+    display:inline-flex;align-items:center;gap:8px;margin-top:10px;
+    font-size:.76rem;font-weight:600;color:#047857;background:#ecfdf5;
+    border:1px solid #a7f3d0;padding:4px 12px;border-radius:999px;
+  }
+  .avail i{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.6)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+  [data-theme="dark"] .avail{background:#0b2b22;border-color:#065f46;color:#6ee7b7}
   .divider{height:1px;background:var(--line);margin:22px 0}
   .info{list-style:none;text-align:left;display:grid;gap:16px}
   .info li{display:flex;gap:14px;align-items:center}
@@ -105,10 +142,17 @@
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     box-shadow:var(--shadow);padding:26px 40px 44px;min-width:0;
   }
+  .tabs-bar{display:flex;gap:10px;align-items:center;margin-bottom:38px}
   .tabs{
-    display:flex;gap:6px;flex-wrap:wrap;background:var(--mint-2);border:1px solid var(--line);
-    border-radius:18px;padding:7px;margin-bottom:38px;
+    flex:1;display:flex;gap:6px;flex-wrap:wrap;background:var(--mint-2);border:1px solid var(--line);
+    border-radius:18px;padding:7px;min-width:0;
   }
+  .theme-btn{
+    flex:none;width:46px;height:46px;border-radius:15px;border:1px solid var(--line);
+    background:var(--mint-2);color:var(--ink);cursor:pointer;display:grid;place-items:center;
+    font-size:1.15rem;transition:.2s;
+  }
+  .theme-btn:hover{border-color:var(--green-3);transform:translateY(-1px)}
   .tab{
     flex:1 1 auto;border:0;background:transparent;font:inherit;font-weight:600;font-size:.92rem;
     color:var(--muted);padding:11px 16px;border-radius:12px;cursor:pointer;transition:.2s;white-space:nowrap;
@@ -187,6 +231,21 @@
   .empty p{color:var(--muted);max-width:52ch;margin:10px auto 0}
 
   /* proyectos */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+  .fbtn{
+    border:1px solid var(--line);background:var(--mint-2);color:var(--muted);
+    font:inherit;font-size:.84rem;font-weight:700;padding:8px 16px;border-radius:999px;
+    cursor:pointer;transition:.2s;
+  }
+  .fbtn:hover{color:var(--green);border-color:var(--green-3)}
+  .fbtn.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 4px 12px rgba(11,42,91,.2)}
+  [data-theme="dark"] .fbtn.active{background:#2563eb;border-color:#2563eb}
+  .proj.hidden{display:none}
+  .proj .kpi{
+    display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+    padding:5px 11px;border-radius:10px;background:var(--mint-2);border:1px solid var(--line);
+    font-size:.78rem;font-weight:700;color:var(--green);width:fit-content;
+  }
   .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
   .proj{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s;box-shadow:0 4px 16px rgba(11,42,91,.05)}
   .proj:hover{transform:translateY(-4px);border-color:var(--green-3);box-shadow:0 16px 34px rgba(37,99,235,.18)}
@@ -339,7 +398,8 @@
       <div>
         <h1>Daniel Kenyi<br>Ormeño Sakihama</h1>
         <span class="role">Estadística e Informática · Data</span><br>
-        <span class="badge-top">🥇 1.er puesto · Ciclo 2026-I</span>
+        <span class="badge-top">🥇 1.er puesto · Ciclo 2026-I</span><br>
+        <span class="avail"><i></i>Disponible para prácticas y proyectos</span>
       </div>
     </div>
 
@@ -387,14 +447,17 @@
   <!-- ===== MAIN ===== -->
   <main class="main">
 
-    <nav class="tabs" role="tablist" aria-label="Secciones">
-      <button class="tab" role="tab" aria-selected="true"  data-tab="acerca">Acerca de</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="curriculum">Currículum</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="portafolio">Portafolio</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="certificados">Certificados</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="logros">Logros</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="contacto">Contacto</button>
-    </nav>
+    <div class="tabs-bar">
+      <nav class="tabs" role="tablist" aria-label="Secciones">
+        <button class="tab" role="tab" aria-selected="true"  data-tab="acerca">Acerca de</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="curriculum">Currículum</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="portafolio">Portafolio</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="certificados">Certificados</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="logros">Logros</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="contacto">Contacto</button>
+      </nav>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">🌙</button>
+    </div>
 
     <!-- ACERCA DE -->
     <section class="panel active" id="p-acerca" role="tabpanel">
@@ -534,8 +597,14 @@
     <section class="panel" id="p-portafolio" role="tabpanel">
       <h2 class="title">Portafolio</h2>
 
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button class="fbtn active" type="button" data-filter="all">Todos (5)</button>
+        <button class="fbtn" type="button" data-filter="hackaton">Hackatones (3)</button>
+        <button class="fbtn" type="button" data-filter="ml">Machine Learning (2)</button>
+      </div>
+
       <div class="projects">
-        <article class="proj">
+        <article class="proj" data-cat="hackaton">
           <div class="cover">
             <span class="badge-cover gold">🏆 Ganador · CoAfina 2026</span>
             <img src="assets/proyectos/coafina-2026-ambientia.jpg" alt="Equipo Ciclón de datos ganador del Reto 5 en la Hackatón CoAfina 2026" loading="lazy" style="object-position:50% 45%">
@@ -545,6 +614,7 @@
             <div class="kicker">ML Híbrido · Web App · Reto 5</div>
             <h4>AmbientIA · Comunidades en Diálogo</h4>
             <p>Plataforma ganadora del Reto 5 que conecta <b>32,854 comunidades</b> de América Latina y el Caribe para hallar comunidades gemelas mediante PCA, K-Means y distancia de Gower ponderada, con el asistente por voz <b>Molinerito</b> (Gemma 4).</p>
+            <div class="kpi">🎯 32,854 comunidades · 91.2 % varianza PCA</div>
             <div class="chips"><span class="chip">Python</span><span class="chip">PCA &amp; K-Means</span><span class="chip">Gower</span><span class="chip">Node.js</span><span class="chip">Cloudflare</span></div>
             <div class="actions">
               <a class="go" href="https://github.com/Orsaki/Ciclon-de-datos" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -553,7 +623,7 @@
           </div>
         </article>
 
-        <article class="proj">
+        <article class="proj" data-cat="hackaton">
           <div class="cover">
             <span class="badge-cover blue">🚀 Semifinalista · Data League 2026</span>
             <img src="assets/proyectos/hipergalacticos-dataleague.jpg" alt="Equipo Los Hipergalácticos en la semifinal de Data League 2026" loading="lazy" style="object-position:50% 28%">
@@ -563,6 +633,7 @@
             <div class="kicker">Riesgo &amp; Propensión · Semifinal</div>
             <h4>Radar de Crédito · Propensión a Crédito de Consumo</h4>
             <p>Solución integral de Machine Learning y tablero comercial que alcanzó la <b>semifinal de Data League 2026</b> (<b>ROC-AUC = 0.725772</b> en Kaggle). Ensamble de LightGBM, XGBoost, CatBoost y regresión spline con explicabilidad TreeSHAP.</p>
+            <div class="kpi">📈 Kaggle ROC-AUC: 0.725772 · Semifinalista</div>
             <div class="chips"><span class="chip">Python</span><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">CatBoost</span><span class="chip">TreeSHAP</span></div>
             <div class="actions">
               <a class="go" href="https://github.com/Orsaki/hipergalacticos_data_league" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -570,12 +641,13 @@
           </div>
         </article>
 
-        <article class="proj">
+        <article class="proj" data-cat="ml">
           <div class="cover"><img src="assets/proyectos/arboles-decision.svg" alt="Ilustración de un árbol de decisión" loading="lazy"><div class="cap">Machine Learning · Árboles de Decisión</div></div>
           <div class="pbody">
             <div class="kicker">Clasificación · Datos desbalanceados</div>
             <h4>Predicción de reincidencia penal con árboles de decisión (CART)</h4>
             <p>Modelo CART para estimar el riesgo de reincidencia en libertad condicional con el conjunto Parole de Pensilvania (675 casos, 11.6 % de la clase de interés). Compara 9 estrategias de balanceo con GridSearchCV y validación cruzada, sin fuga de datos. En test detecta 13 de 16 reincidencias (recall 81.25 %).</p>
+            <div class="kpi">🌳 Recall test: 81.25 % (13/16 casos)</div>
             <div class="chips"><span class="chip">Python</span><span class="chip">CART</span><span class="chip">GridSearchCV</span><span class="chip">Validación cruzada</span></div>
             <div class="actions">
               <a class="go" href="https://github.com/Orsaki/ARBOLES-DE-DECISION---MACHINE-LEARNING" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -583,12 +655,13 @@
           </div>
         </article>
 
-        <article class="proj">
+        <article class="proj" data-cat="ml">
           <div class="cover"><img src="assets/proyectos/knn.svg" alt="Ilustración de clasificación por vecinos más cercanos" loading="lazy"><div class="cap">Machine Learning · KNN Ponderado</div></div>
           <div class="pbody">
             <div class="kicker">Salud · Clasificación</div>
             <h4>Diagnóstico de diabetes con KNN ponderado</h4>
             <p>Clasificador KNN sobre el dataset Pima Indians Diabetes que prioriza la sensibilidad. Trata los ceros clínicos como faltantes, imputa con MICE, balancea con SMOTE + ENN y aplica todo dentro de la validación cruzada. Con K = 11 detecta 44 de 54 casos en test (recall 81.48 %).</p>
+            <div class="kpi">🩺 Recall test: 81.48 % (K = 11)</div>
             <div class="chips"><span class="chip">Python</span><span class="chip">KNN</span><span class="chip">MICE</span><span class="chip">SMOTE + ENN</span></div>
             <div class="actions">
               <a class="go" href="https://github.com/Orsaki/KNN---MACHINE-LEARNING" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -596,16 +669,17 @@
           </div>
         </article>
 
-        <article class="proj wide">
+        <article class="proj wide" data-cat="hackaton">
           <div class="cover">
             <span class="badge-cover gold">🏅 Mención Honorífica · 2025</span>
-            <img src="assets/proyectos/ecostats-dashboard-wide.svg" alt="Ilustración de un dashboard con gráficos" loading="lazy">
-            <div class="cap">Hackatón CoAfina 2025 · EcoStats</div>
+            <img src="assets/proyectos/coafina-2025-ecostats.jpg" alt="Equipo EcoStats con sus diplomas en la Hackatón CoAfina 2025, UNALM" loading="lazy" style="object-position:50% 68%">
+            <div class="cap">Hackatón CoAfina 2025 · Equipo EcoStats</div>
           </div>
           <div class="pbody">
             <div class="kicker">Dashboard interactivo · Hackatón</div>
             <h4>EcoStats · Dashboard de análisis y visualización de datos</h4>
             <p>Aplicación interactiva desarrollada con mi equipo para la Hackatón CoAfina 2025, donde recibimos una mención especial. Usa Streamlit para el dashboard, Pandas para la limpieza y manipulación de datos, y Altair para los gráficos interactivos.</p>
+            <div class="kpi">🏅 Mención Honorífica · CoAfina 2025</div>
             <div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">Pandas</span><span class="chip">Altair</span></div>
             <div class="actions">
               <a class="go" href="https://github.com/Orsaki/Hackaton-CoAfina" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -729,7 +803,7 @@
         <div>
           <div class="when">2025</div>
           <h4>Mención Honorífica · Hackatón CoAfina 2025</h4>
-          <p>Equipo <b>EcoStats</b> (Daniel Ormeño, Pamela Lazaro, Mónica Montes y Brisa Paredes), reconocido con mención especial entre los equipos ganadores. <button class="linkbtn" data-zoom="assets/certificados/coafina.jpg">Ver anuncio de ganadores</button></p>
+          <p>Equipo <b>EcoStats</b> (Daniel Ormeño, Pamela Lazaro, Mónica Montes y Brisa Paredes), reconocido con mención especial entre los equipos ganadores. <button class="linkbtn" data-zoom="assets/certificados/coafina.jpg">Ver anuncio de ganadores</button> · <button class="linkbtn" data-zoom="assets/proyectos/coafina-2025-ecostats.jpg">Ver foto del equipo</button></p>
         </div>
       </div>
 
@@ -801,6 +875,36 @@
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('open')});
   document.getElementById('y').textContent=new Date().getFullYear();
+
+  var fbtns=[].slice.call(document.querySelectorAll('.fbtn'));
+  var projs=[].slice.call(document.querySelectorAll('.proj'));
+  fbtns.forEach(function(b){
+    b.addEventListener('click',function(){
+      var f=b.dataset.filter;
+      fbtns.forEach(function(x){x.classList.toggle('active',x===b)});
+      projs.forEach(function(p){
+        var showProj=(f==='all'||p.dataset.cat===f);
+        p.classList.toggle('hidden',!showProj);
+      });
+    });
+  });
+
+  var root=document.documentElement,tbtn=document.getElementById('themeBtn');
+  function applyTheme(t){
+    root.setAttribute('data-theme',t);
+    if(tbtn)tbtn.textContent=(t==='dark'?'☀️':'🌙');
+  }
+  try{
+    var saved=localStorage.getItem('orsaki-theme');
+    if(saved==='dark')applyTheme('dark');
+  }catch(e){}
+  if(tbtn){
+    tbtn.addEventListener('click',function(){
+      var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      applyTheme(next);
+      try{localStorage.setItem('orsaki-theme',next)}catch(e){}
+    });
+  }
 })();
 </script>
 </body>
