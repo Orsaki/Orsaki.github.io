@@ -23,14 +23,39 @@ Estudiante de **7.º ciclo de Ingeniería Estadística Informática en la UNALM*
 
 | 🥇 | 📚 | 📊 | 🏆 |
 |:---:|:---:|:---:|:---:|
-| **1.er puesto** | **7.º ciclo** | **30M+ registros** | **2 hackatones** |
-| Ciclo 2026-I | Estadística Informática · UNALM | analizados en prácticas | CoAfina y BCP |
+| **1.er puesto** | **7.º ciclo** | **30M+ registros** | **4 hackatones** |
+| Ciclo 2026-I | Estadística Informática · UNALM | analizados en prácticas | CoAfina 2025/2026, BCP y Data League |
 
 </div>
 
 ---
 
 ## 🚀 Proyectos destacados
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Orsaki/Ciclon-de-datos">
+        <img src="https://orsaki.github.io/assets/proyectos/coafina-2026-ambientia.jpg" alt="AmbientIA - Ganador Hackatón CoAfina 2026" width="100%">
+      </a>
+      <br><br>
+      <b>🏆 AmbientIA · Ganador Hackatón CoAfina 2026 (Reto 5)</b><br>
+      Plataforma web que conecta 32,854 comunidades de América Latina y el Caribe mediante PCA, K-Means y distancia de Gower ponderada, con asistente por voz (Gemma 4).<br><br>
+      <code>Python</code> <code>PCA &amp; K-Means</code> <code>Gower</code> <code>Node.js</code> <code>Cloudflare</code><br><br>
+      <a href="https://github.com/Orsaki/Ciclon-de-datos"><b>Ver repositorio →</b></a> · <a href="https://ambientia-coafina.pages.dev/"><b>Ver web →</b></a>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/Orsaki/hipergalacticos_data_league">
+        <img src="https://orsaki.github.io/assets/proyectos/hipergalacticos-dataleague.jpg" alt="Los Hipergalácticos - Semifinal Data League 2026" width="100%">
+      </a>
+      <br><br>
+      <b>🚀 Radar de Crédito · Semifinalista Data League 2026</b><br>
+      Modelo de propensión a crédito de consumo (<b>ROC-AUC = 0.725772</b> en Kaggle) con ensamble LightGBM, XGBoost, CatBoost y tablero comercial con TreeSHAP.<br><br>
+      <code>Python</code> <code>LightGBM</code> <code>XGBoost</code> <code>CatBoost</code> <code>TreeSHAP</code><br><br>
+      <a href="https://github.com/Orsaki/hipergalacticos_data_league"><b>Ver repositorio →</b></a>
+    </td>
+  </tr>
+</table>
 
 <table>
   <tr>
@@ -126,6 +151,8 @@ Estudiante de **7.º ciclo de Ingeniería Estadística Informática en la UNALM*
 ## 🏅 Logros
 
 - 🥇 **1.er puesto** en el ciclo 2026-I · 🥈 **2.º puesto** en el ciclo 2025-I (nivel 2) · cuadro de honor en los demás ciclos.
+- 🏆 **Ganador · Hackatón CoAfina 2026 (Reto 5: AmbientIA)** (equipo Ciclón de datos).
+- 🚀 **Semifinalista · Data League 2026 (Reto 1: Radar de Crédito)** (equipo Los Hipergalácticos, ROC-AUC = `0.725772` en Kaggle).
 - 🏆 **Mención Honorífica** en la **Hackatón CoAfina 2025** (equipo EcoStats).
 - 💡 **Hackathon BCP, tercera edición** (2026): certificado de participación por una solución de empleabilidad y participación ciudadana para jóvenes.
 - 🔬 **Subvención para semilleros de investigación UNALM**, XIV Convocatoria 2025: apoyo en un modelo de regresión logística sobre un caso real.

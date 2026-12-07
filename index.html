@@ -188,20 +188,27 @@
 
   /* proyectos */
   .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-  .proj{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s}
+  .proj{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s;box-shadow:0 4px 16px rgba(11,42,91,.05)}
   .proj:hover{transform:translateY(-4px);border-color:var(--green-3);box-shadow:0 16px 34px rgba(37,99,235,.18)}
   .proj .cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a1f47}
+  .proj .cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,46,.08) 0%,rgba(8,20,46,0) 45%,rgba(8,20,46,.78) 100%);pointer-events:none}
   .proj .cover img{width:100%;height:100%;object-fit:cover;transition:.5s}
   .proj:hover .cover img{transform:scale(1.05)}
-  .proj .cap{position:absolute;left:0;right:0;bottom:0;padding:10px 16px;background:rgba(8,20,46,.74);color:#fff;font-size:.8rem;font-weight:600}
+  .proj .badge-cover{position:absolute;top:12px;left:12px;z-index:2;padding:5px 11px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.03em;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,.18)}
+  .proj .badge-cover.gold{background:rgba(255,247,230,.94);color:#92400e;border:1px solid #f59e0b}
+  .proj .badge-cover.blue{background:rgba(238,243,252,.94);color:var(--green);border:1px solid #93c5fd}
+  .proj .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:12px 16px;color:#fff;font-size:.82rem;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.45)}
   .proj .pbody{padding:22px 22px 24px;display:flex;flex-direction:column;flex:1}
   .kicker{font-size:.7rem;letter-spacing:.07em;font-weight:800;text-transform:uppercase;color:var(--green-2)}
   .proj h4{font-size:1.18rem;font-weight:800;line-height:1.25;margin:8px 0 10px;color:var(--ink)}
   .proj p{font-size:.92rem;color:var(--muted);flex:1}
   .proj .chips{margin-top:16px}
-  .proj .go{margin-top:18px;font-size:.88rem;font-weight:700;color:var(--green);display:inline-flex;gap:8px;align-items:center}
-  .proj .go svg{width:18px;height:18px}
-  .proj:hover .go{color:var(--green-2)}
+  .proj .actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .proj .go{font-size:.88rem;font-weight:700;color:var(--green);display:inline-flex;gap:6px;align-items:center;transition:.2s}
+  .proj .go svg{width:17px;height:17px}
+  .proj .go:hover{color:var(--green-2);transform:translateX(2px)}
+  .proj .go.demo{padding:6px 12px;border-radius:999px;background:var(--mint-2);border:1px solid var(--line);color:var(--green-2)}
+  .proj .go.demo:hover{background:var(--green-2);color:#fff;border-color:var(--green-2);transform:translateY(-1px)}
   .proj.wide{grid-column:1/-1;flex-direction:row}
   .proj.wide .cover{flex:0 0 44%;aspect-ratio:auto;min-height:260px}
   .proj.wide .cover img{object-position:50% 40%}
@@ -397,7 +404,7 @@
         <div class="stat"><b>7.º</b><span>Ciclo de Estadística Informática · UNALM</span></div>
         <div class="stat"><b>1.er</b><span>Puesto del ciclo 2026-I</span></div>
         <div class="stat"><b>30M+</b><span>Registros analizados en prácticas</span></div>
-        <div class="stat"><b>2</b><span>Hackatones con reconocimiento o participación</span></div>
+        <div class="stat"><b>4</b><span>Hackatones con reconocimiento o participación</span></div>
       </div>
 
       <p class="lead">
@@ -528,38 +535,83 @@
       <h2 class="title">Portafolio</h2>
 
       <div class="projects">
-        <a class="proj" href="https://github.com/Orsaki/ARBOLES-DE-DECISION---MACHINE-LEARNING" target="_blank" rel="noopener">
+        <article class="proj">
+          <div class="cover">
+            <span class="badge-cover gold">🏆 Ganador · CoAfina 2026</span>
+            <img src="assets/proyectos/coafina-2026-ambientia.jpg" alt="Equipo Ciclón de datos ganador del Reto 5 en la Hackatón CoAfina 2026" loading="lazy" style="object-position:50% 45%">
+            <div class="cap">Hackatón CoAfina 2026 · Ciclón de datos</div>
+          </div>
+          <div class="pbody">
+            <div class="kicker">ML Híbrido · Web App · Reto 5</div>
+            <h4>AmbientIA · Comunidades en Diálogo</h4>
+            <p>Plataforma ganadora del Reto 5 que conecta <b>32,854 comunidades</b> de América Latina y el Caribe para hallar comunidades gemelas mediante PCA, K-Means y distancia de Gower ponderada, con el asistente por voz <b>Molinerito</b> (Gemma 4).</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">PCA &amp; K-Means</span><span class="chip">Gower</span><span class="chip">Node.js</span><span class="chip">Cloudflare</span></div>
+            <div class="actions">
+              <a class="go" href="https://github.com/Orsaki/Ciclon-de-datos" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="go demo" href="https://ambientia-coafina.pages.dev/" target="_blank" rel="noopener">Ver web en vivo ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="cover">
+            <span class="badge-cover blue">🚀 Semifinalista · Data League 2026</span>
+            <img src="assets/proyectos/hipergalacticos-dataleague.jpg" alt="Equipo Los Hipergalácticos en la semifinal de Data League 2026" loading="lazy" style="object-position:50% 28%">
+            <div class="cap">Data League 2026 · Los Hipergalácticos</div>
+          </div>
+          <div class="pbody">
+            <div class="kicker">Riesgo &amp; Propensión · Semifinal</div>
+            <h4>Radar de Crédito · Propensión a Crédito de Consumo</h4>
+            <p>Solución integral de Machine Learning y tablero comercial que alcanzó la <b>semifinal de Data League 2026</b> (<b>ROC-AUC = 0.725772</b> en Kaggle). Ensamble de LightGBM, XGBoost, CatBoost y regresión spline con explicabilidad TreeSHAP.</p>
+            <div class="chips"><span class="chip">Python</span><span class="chip">LightGBM</span><span class="chip">XGBoost</span><span class="chip">CatBoost</span><span class="chip">TreeSHAP</span></div>
+            <div class="actions">
+              <a class="go" href="https://github.com/Orsaki/hipergalacticos_data_league" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proj">
           <div class="cover"><img src="assets/proyectos/arboles-decision.svg" alt="Ilustración de un árbol de decisión" loading="lazy"><div class="cap">Machine Learning · Árboles de Decisión</div></div>
           <div class="pbody">
             <div class="kicker">Clasificación · Datos desbalanceados</div>
             <h4>Predicción de reincidencia penal con árboles de decisión (CART)</h4>
             <p>Modelo CART para estimar el riesgo de reincidencia en libertad condicional con el conjunto Parole de Pensilvania (675 casos, 11.6 % de la clase de interés). Compara 9 estrategias de balanceo con GridSearchCV y validación cruzada, sin fuga de datos. En test detecta 13 de 16 reincidencias (recall 81.25 %).</p>
             <div class="chips"><span class="chip">Python</span><span class="chip">CART</span><span class="chip">GridSearchCV</span><span class="chip">Validación cruzada</span></div>
-            <span class="go">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div class="actions">
+              <a class="go" href="https://github.com/Orsaki/ARBOLES-DE-DECISION---MACHINE-LEARNING" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a class="proj" href="https://github.com/Orsaki/KNN---MACHINE-LEARNING" target="_blank" rel="noopener">
+        <article class="proj">
           <div class="cover"><img src="assets/proyectos/knn.svg" alt="Ilustración de clasificación por vecinos más cercanos" loading="lazy"><div class="cap">Machine Learning · KNN Ponderado</div></div>
           <div class="pbody">
             <div class="kicker">Salud · Clasificación</div>
             <h4>Diagnóstico de diabetes con KNN ponderado</h4>
             <p>Clasificador KNN sobre el dataset Pima Indians Diabetes que prioriza la sensibilidad. Trata los ceros clínicos como faltantes, imputa con MICE, balancea con SMOTE + ENN y aplica todo dentro de la validación cruzada. Con K = 11 detecta 44 de 54 casos en test (recall 81.48 %).</p>
             <div class="chips"><span class="chip">Python</span><span class="chip">KNN</span><span class="chip">MICE</span><span class="chip">SMOTE + ENN</span></div>
-            <span class="go">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div class="actions">
+              <a class="go" href="https://github.com/Orsaki/KNN---MACHINE-LEARNING" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </div>
-        </a>
+        </article>
 
-        <a class="proj wide" href="https://github.com/Orsaki/Hackaton-CoAfina" target="_blank" rel="noopener">
-          <div class="cover"><img src="assets/proyectos/ecostats-dashboard-wide.svg" alt="Ilustración de un dashboard con gráficos" loading="lazy"><div class="cap">Hackatón CoAfina 2025 · EcoStats</div></div>
+        <article class="proj wide">
+          <div class="cover">
+            <span class="badge-cover gold">🏅 Mención Honorífica · 2025</span>
+            <img src="assets/proyectos/ecostats-dashboard-wide.svg" alt="Ilustración de un dashboard con gráficos" loading="lazy">
+            <div class="cap">Hackatón CoAfina 2025 · EcoStats</div>
+          </div>
           <div class="pbody">
             <div class="kicker">Dashboard interactivo · Hackatón</div>
             <h4>EcoStats · Dashboard de análisis y visualización de datos</h4>
             <p>Aplicación interactiva desarrollada con mi equipo para la Hackatón CoAfina 2025, donde recibimos una mención especial. Usa Streamlit para el dashboard, Pandas para la limpieza y manipulación de datos, y Altair para los gráficos interactivos.</p>
             <div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">Pandas</span><span class="chip">Altair</span></div>
-            <span class="go">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            <div class="actions">
+              <a class="go" href="https://github.com/Orsaki/Hackaton-CoAfina" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </div>
-        </a>
+        </article>
       </div>
 
       <div class="more">
@@ -651,6 +703,24 @@
           <div class="when">Ciclos 2025-I a 2026-I</div>
           <h4>Alto rendimiento académico</h4>
           <p><b>1.er puesto</b> en el ciclo 2026-I, <b>2.º puesto</b> en el ciclo 2025-I (nivel 2 de la carrera) y cuadro de honor en todos los demás ciclos.</p>
+        </div>
+      </div>
+
+      <div class="award">
+        <button class="pic" data-zoom="assets/proyectos/coafina-2026-ambientia.jpg" aria-label="Ampliar reconocimiento Ganador Hackatón CoAfina 2026"><img src="assets/proyectos/coafina-2026-ambientia.jpg" alt="Equipo Ciclón de datos ganador del Reto 5 en la Hackatón CoAfina 2026" loading="lazy"></button>
+        <div>
+          <div class="when">2026</div>
+          <h4>Ganador · Hackatón CoAfina 2026 (Reto 5: AmbientIA)</h4>
+          <p>Equipo <b>Ciclón de datos</b> (Pamela Lazaro, Javier Uraco, Daniel Ormeño y Alexander Bullon Lizama). Desarrollamos una plataforma con ML híbrido (PCA, K-Means y Gower) para conectar más de 32,800 comunidades gemelas en América Latina y el Caribe.</p>
+        </div>
+      </div>
+
+      <div class="award">
+        <button class="pic" data-zoom="assets/proyectos/hipergalacticos-dataleague.jpg" aria-label="Ampliar foto del equipo Los Hipergalácticos en Data League 2026"><img src="assets/proyectos/hipergalacticos-dataleague.jpg" alt="Equipo Los Hipergalácticos en la semifinal de Data League 2026" loading="lazy" style="object-position:50% 25%"></button>
+        <div>
+          <div class="when">2026</div>
+          <h4>Semifinalista · Data League 2026 (Reto 1)</h4>
+          <p>Equipo <b>Los Hipergalácticos</b>. Alcanzamos la semifinal con <b>Radar de Crédito</b>, un ensamble de LightGBM, XGBoost y CatBoost para propensión a crédito de consumo (<b>ROC-AUC = 0.725772</b> en Kaggle).</p>
         </div>
       </div>
 
