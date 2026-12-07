@@ -39,7 +39,7 @@ Estudiante de **7.º ciclo de Ingeniería Estadística Informática en la UNALM*
         <img src="https://orsaki.github.io/assets/proyectos/coafina-2026-ambientia.jpg" alt="AmbientIA - Ganador Hackatón CoAfina 2026" width="100%">
       </a>
       <br><br>
-      <b>🏆 AmbientIA · Ganador Hackatón CoAfina 2026 (Reto 5)</b><br>
+      <b>🥈 AmbientIA · 2.º puesto Hackatón CoAfina 2026 (Reto 5)</b><br>
       Plataforma web que conecta 32,854 comunidades de América Latina y el Caribe mediante PCA, K-Means y distancia de Gower ponderada, con asistente por voz (Gemma 4).<br><br>
       <code>Python</code> <code>PCA &amp; K-Means</code> <code>Gower</code> <code>Node.js</code> <code>Cloudflare</code><br><br>
       <a href="https://github.com/Orsaki/Ciclon-de-datos"><b>Ver repositorio →</b></a> · <a href="https://ambientia-coafina.pages.dev/"><b>Ver web →</b></a>
@@ -151,7 +151,7 @@ Estudiante de **7.º ciclo de Ingeniería Estadística Informática en la UNALM*
 ## 🏅 Logros
 
 - 🥇 **1.er puesto** en el ciclo 2026-I · 🥈 **2.º puesto** en el ciclo 2025-I (nivel 2) · cuadro de honor en los demás ciclos.
-- 🏆 **Ganador · Hackatón CoAfina 2026 (Reto 5: AmbientIA)** (equipo Ciclón de datos).
+- 🥈 **2.º puesto · Hackatón CoAfina 2026 (Reto 5: AmbientIA)** (equipo Ciclón de datos).
 - 🚀 **Semifinalista · Data League 2026 (Reto 1: Radar de Crédito)** (equipo Los Hipergalácticos, ROC-AUC = `0.725772` en Kaggle).
 - 🏆 **Mención Honorífica** en la **Hackatón CoAfina 2025** (equipo EcoStats).
 - 💡 **Hackathon BCP, tercera edición** (2026): certificado de participación por una solución de empleabilidad y participación ciudadana para jóvenes.
