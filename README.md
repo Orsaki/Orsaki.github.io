@@ -103,7 +103,7 @@ Estudiante de **7.º ciclo de Ingeniería Estadística Informática en la UNALM*
 - Joins complejos y cruce de información entre banca, retail y telecomunicaciones.
 - Procesos **ETL**, limpieza y estandarización de datos.
 
-**Director de Networking** · *SIPREMO (Semillero de Investigación de Preprocesamiento y Modelamiento de Datos, UNALM)* · Ago. 2025 – Actualidad
+**Director de Networking** · *SIPREMO (Semillero de Investigación de Preprocesamiento y Modelamiento de Datos, UNALM)* · Ago. 2025 – Dic. 2026
 
 ---
 
@@ -139,12 +139,14 @@ Estudiante de **7.º ciclo de Ingeniería Estadística Informática en la UNALM*
 ![Inferencia](https://img.shields.io/badge/Inferencia%20estad%C3%ADstica-0b2a5b?style=flat-square)
 ![Bayesiana](https://img.shields.io/badge/Estad%C3%ADstica%20bayesiana-1d4ed8?style=flat-square)
 
-**Machine Learning** (programa de ML con Python en curso)
+**Machine Learning** (Programa ML con Python · Excelencia, 90 h)
 
 ![CART](https://img.shields.io/badge/%C3%81rboles%20de%20decisi%C3%B3n-0b2a5b?style=flat-square)
 ![KNN](https://img.shields.io/badge/KNN-1d4ed8?style=flat-square)
 ![GridSearchCV](https://img.shields.io/badge/GridSearchCV-0b2a5b?style=flat-square)
 ![SMOTE](https://img.shields.io/badge/SMOTE-1d4ed8?style=flat-square)
+![Imputación MICE](https://img.shields.io/badge/Imputaci%C3%B3n%20MICE-0b2a5b?style=flat-square)
+![FastAPI](https://img.shields.io/badge/FastAPI-1d4ed8?style=flat-square&logo=fastapi&logoColor=white)
 
 ---
 
@@ -170,7 +172,11 @@ Estudiante de **7.º ciclo de Ingeniería Estadística Informática en la UNALM*
 | Joining Data in SQL | DataCamp | Dic 2025 |
 | Introduction to PySpark | DataCamp | Feb 2026 |
 | Big Data Fundamentals with PySpark | DataCamp | Feb 2026 |
-| Machine Learning con Python (en curso) | Instituto de Analítica y Negocios | — |
+| Fundamentos de Python (21 h) | Instituto de Analítica y Negocios | Jul 2026 |
+| Análisis Exploratorio de Datos (24 h) | Instituto de Analítica y Negocios | Sep 2026 |
+| Limpieza y Preparación de Datos (21 h) | Instituto de Analítica y Negocios | Oct 2026 |
+| Machine Learning con Python e Introducción a FastAPI (27 h) | Instituto de Analítica y Negocios | Nov 2026 |
+| Programa: Machine Learning con Python (90 h · Excelencia) | Instituto de Analítica y Negocios | Dic 2026 |
 
 Puedes ver los certificados y diplomas en mi [portafolio](https://orsaki.github.io/).
 
