@@ -598,7 +598,8 @@
       <h2 class="title">Portafolio</h2>
 
       <div class="filters" role="group" aria-label="Filtrar proyectos">
-        <button class="fbtn active" type="button" data-filter="all">Todos (5)</button>
+        <button class="fbtn active" type="button" data-filter="all">Todos (6)</button>
+        <button class="fbtn" type="button" data-filter="agentes">Agentes IA (1)</button>
         <button class="fbtn" type="button" data-filter="hackaton">Hackatones (3)</button>
         <button class="fbtn" type="button" data-filter="ml">Machine Learning (2)</button>
       </div>
@@ -641,6 +642,24 @@
           </div>
         </article>
 
+        <article class="proj" data-cat="agentes">
+          <div class="cover">
+            <span class="badge-cover blue">🤖 Agente IA · Producción</span>
+            <img src="https://raw.githubusercontent.com/Orsaki/Agente-Asistente-Personal/main/docs/app-preview.jpg" alt="Vista previa de Agente Asistente Personal: finanzas, insights semanales y calendario" loading="lazy" style="object-position:50% 50%">
+            <div class="cap">Agente IA · Finanzas, Insights &amp; Calendario</div>
+          </div>
+          <div class="pbody">
+            <div class="kicker">Agente IA · Function Calling · PWA</div>
+            <h4>Agente Asistente Personal · Finanzas y Calendario</h4>
+            <p>Agente autónomo con <b>Gemini Function Calling</b> y <b>FastAPI</b> conectado a <b>Google Sheets</b> y <b>Google Calendar API</b> (scopes de mínimo privilegio). Soporta <b>cuentas personales y compartidas multiusuario</b> con control de acceso por roles, cookies <b>HttpOnly</b>, protección CSRF, rate limiting, insights interactivos semanales y PWA móvil instalable.</p>
+            <div class="kpi">🛡️ 12 pruebas unitarias y de seguridad · Full-stack</div>
+            <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Gemini API</span><span class="chip">Google APIs</span><span class="chip">PWA</span><span class="chip">Docker</span></div>
+            <div class="actions">
+              <a class="go" href="https://github.com/Orsaki/Agente-Asistente-Personal" target="_blank" rel="noopener">Ver repositorio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
         <article class="proj" data-cat="ml">
           <div class="cover"><img src="assets/proyectos/arboles-decision.svg" alt="Ilustración de un árbol de decisión" loading="lazy"><div class="cap">Machine Learning · Árboles de Decisión</div></div>
           <div class="pbody">
@@ -669,7 +688,7 @@
           </div>
         </article>
 
-        <article class="proj wide" data-cat="hackaton">
+        <article class="proj" data-cat="hackaton">
           <div class="cover">
             <span class="badge-cover gold">🏅 Mención Honorífica · 2025</span>
             <img src="assets/proyectos/coafina-2025-ecostats.jpg" alt="Equipo EcoStats con sus diplomas en la Hackatón CoAfina 2025, UNALM" loading="lazy" style="object-position:50% 68%">
